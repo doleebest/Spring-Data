@@ -14,15 +14,16 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 @SpringBootTest
 @Transactional
 @Rollback(value = false)
-class MemberRepository {
-    @Autowired MemberJpaRepository memberJpaRepository;
+class MemberRepositoryTest {
+    @Autowired MemberJpaRepository memberRepository;
 
     @Test
     public void testMember() {
+        System.out.println("memberRepository = "+ memberRepository.getClass());
         Member member = new Member("memberA");
-        Member saveMember = memberJpaRepository.save(member);
+        Member saveMember = memberRepository.save(member);
 
-        Member findMember = memberJpaRepository.find(saveMember.getId());
+        Member findMember = memberRepository.find(saveMember.getId());
 
         assertThat(findMember.getId()).isEqualTo(member.getId());
         assertThat(findMember.getUsername()).isEqualTo(member.getUsername());
@@ -34,12 +35,12 @@ class MemberRepository {
 
         Member member1 = new Member("member1");
         Member member2 = new Member("member2");
-        memberJpaRepository.save(member1);
-        memberJpaRepository.save(member2);
+        memberRepository.save(member1);
+        memberRepository.save(member2);
 
         // 단건 조회 검증
-        Member findMember1 = memberJpaRepository.findById(member1.getId()).get();
-        Member findMember2 = memberJpaRepository.findById(member2.getId()).get();
+        Member findMember1 = memberRepository.findById(member1.getId()).get();
+        Member findMember2 = memberRepository.findById(member2.getId()).get();
 
         assertThat(findMember1).isEqualTo(member1);
         assertThat(findMember2).isEqualTo(member2);
