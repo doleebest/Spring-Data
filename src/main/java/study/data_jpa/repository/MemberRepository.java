@@ -33,6 +33,7 @@ public interface MemberRepository extends JpaRepository<Member,Long> {
 
     List<Member> findListByUsername(String username); //collection
     Optional<Member> findMemberByUsername(String username); //단건
+    // Member findMemberByUsername(String name); //단건
 
 }
 
