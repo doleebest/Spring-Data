@@ -6,8 +6,10 @@ import org.springframework.data.repository.query.Param;
 import study.data_jpa.dto.MemberDto;
 import study.data_jpa.entity.Member;
 
+import javax.swing.text.html.Option;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 public interface MemberRepository extends JpaRepository<Member,Long> {
     List<Member> findByUsernameAndAgeGreaterThan(String username, int age); // 길어지면 가독성이 떨어짐
@@ -27,6 +29,11 @@ public interface MemberRepository extends JpaRepository<Member,Long> {
     // collection 파라미터 바인딩
     @Query("select m from Member m where m.username in :names")
     List<Member> findByNames(@Param("names") Collection<String> names);
+
+
+    List<Member> findListByUsername(String username); //collection
+    Optional<Member> findMemberByUsername(String username); //단건
+
 }
 
 

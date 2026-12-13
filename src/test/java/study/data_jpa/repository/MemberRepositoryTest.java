@@ -151,4 +151,15 @@ class MemberRepositoryTest {
             System.out.println("member = "+ m);
         }
     }
+
+    @Test
+    public void returnType(){
+        Member member1 = new Member("aaa", 10);
+        Member member2 = new Member("bbb", 20);
+        memberRepository.save(member1);
+        memberRepository.save(member2);
+
+        List<Member> aaa = memberRepository.findListByUsername("aaa");
+        System.out.println("find member = "+ aaa);
+    }
 }
