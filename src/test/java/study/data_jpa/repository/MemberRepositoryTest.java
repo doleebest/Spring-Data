@@ -1,5 +1,6 @@
 package study.data_jpa.repository;
 
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -15,7 +16,8 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 @Transactional
 @Rollback(value = false)
 class MemberRepositoryTest {
-    @Autowired MemberJpaRepository memberRepository;
+    @Autowired MemberRepository memberRepository;
+    public EntityManager em;
 
     @Test
     public void testMember() {
@@ -23,7 +25,7 @@ class MemberRepositoryTest {
         Member member = new Member("memberA");
         Member saveMember = memberRepository.save(member);
 
-        Member findMember = memberRepository.find(saveMember.getId());
+        Member findMember = memberRepository.findById(saveMember.getId()).get();
 
         assertThat(findMember.getId()).isEqualTo(member.getId());
         assertThat(findMember.getUsername()).isEqualTo(member.getUsername());
@@ -74,5 +76,34 @@ class MemberRepositoryTest {
         assertThat(result.get(0).getAge()).isEqualTo(20);
         assertThat(result.size()).isEqualTo(1);
 
+    }
+
+    public List<Member> findByUsername(String username){
+        return em.createNamedQuery("Member.findByUsername", Member.class)
+                .setParameter("username", "회원1")
+                .getResultList();
+    }
+
+    @Test
+    public void testNamedQuery(){
+        Member member1 = new Member("aaa", 10);
+        Member member2 = new Member("aaa", 20);
+        memberRepository.save(member1);
+        memberRepository.save(member2);
+
+        List<Member> result = memberRepository.findByUsername("aaa");
+        Member findMember = result.get(0);
+        assertThat(findMember).isEqualTo(member1);
+    }
+
+    @Test
+    public void testQuery(){
+        Member member1 = new Member("aaa", 10);
+        Member member2 = new Member("bbb", 20);
+        memberRepository.save(member1);
+        memberRepository.save(member2);
+
+        List<Member> result = memberRepository.findUser("aaa", 10);
+        assertThat(result.get(0)).isEqualTo(member1);
     }
 }
