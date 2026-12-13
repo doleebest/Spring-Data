@@ -1,12 +1,12 @@
 package study.data_jpa.repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import study.data_jpa.dto.MemberDto;
 import study.data_jpa.entity.Member;
-
-import javax.swing.text.html.Option;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +35,7 @@ public interface MemberRepository extends JpaRepository<Member,Long> {
     Optional<Member> findMemberByUsername(String username); //단건
     // Member findMemberByUsername(String name); //단건
 
+    Page<Member> findByAge(int age, Pageable pageable);
 }
 
 
